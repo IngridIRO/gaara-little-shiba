@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263c3b">
+<meta name="description" content="Cuide do Gaara, seu pequeno Shiba virtual.">
+<link rel="manifest" href="manifest.json">
+<title>Gaara: Little Shiba Life</title>
+<style>
+:root{--ink:#263c3b;--cream:#fff7e8;--paper:#fffdf7;--coral:#e98c68;--mint:#a9c9ad;--gold:#efc66d;--muted:#71817a;--line:#eadfce}
+*{box-sizing:border-box}body{margin:0;background:#f3eadb;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:520px;min-height:100svh;margin:auto;background:var(--paper);padding:env(safe-area-inset-top) 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 0 40px #58472a12}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 12px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:12px;color:#71817a}.brand span{color:var(--coral)}
+.iconbtn{background:#f4eddf;border-radius:14px;padding:10px 12px;color:var(--ink);font-size:13px}
+.hero{background:#e7f0e5;border:3px solid var(--ink);border-radius:22px;padding:15px 14px 12px;position:relative;overflow:hidden;box-shadow:0 5px 0 var(--ink)}
+.skyline{height:12px;display:flex;justify-content:space-between;color:#6e927a;font-size:12px;font-weight:800}
+.scene{height:210px;position:relative;display:flex;align-items:center;justify-content:center}
+.sun{position:absolute;right:28px;top:16px;width:34px;height:34px;background:#f3c86f;border:3px solid var(--ink);border-radius:50%}
+.cloud{position:absolute;left:22px;top:34px;color:#fff;font-size:30px;opacity:.9}
+.ground{position:absolute;bottom:15px;left:0;right:0;height:27px;background:#a8c99c;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.pet{z-index:2;width:180px;height:180px;image-rendering:pixelated;filter:drop-shadow(0 5px 0 #263c3b22);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.pet.sleep{animation:none;transform:rotate(7deg) translateY(8px)}
+.pet.happy{animation:hop .38s ease-in-out 3}
+@keyframes hop{50%{transform:translateY(-18px) rotate(-4deg)}}
+.pet.sad{filter:grayscale(.25) drop-shadow(0 5px 0 #263c3b22)}
+.statusline{text-align:center;font-size:14px;font-weight:800;margin:12px 0 2px}
+.substatus{text-align:center;font-size:12px;color:var(--muted);min-height:18px}
+.bubble{background:#fffdf7;border:2px solid var(--ink);border-radius:14px;padding:9px 12px;position:absolute;z-index:4;top:8px;left:12px;max-width:190px;font-size:12px;font-weight:700;box-shadow:3px 3px 0 #263c3b}
+.section{margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sectionhead h2{font-size:15px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:10px 11px}
+.statrow{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:7px}.bar{height:9px;background:#eee8dc;border-radius:20px;overflow:hidden}.fill{height:100%;width:70%;background:var(--mint);border-radius:20px;transition:width .3s}.fill.low{background:#e98c68}.fill.mid{background:#efc66d}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.action{background:#f6efe2;border:1.5px solid var(--line);border-radius:15px;padding:12px 4px 10px;color:var(--ink);font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 3px 0 #e4d8c5;transition:transform .1s}
+.action:active{transform:translateY(3px);box-shadow:none}.action .emoji{font-size:23px}
+.tabs{display:flex;gap:8px;margin-top:20px}.tab{flex:1;padding:11px 5px;border-radius:12px;background:#f4eddf;color:var(--ink);font-size:12px;font-weight:800}.tab.active{background:var(--ink);color:white}
+.panel{margin-top:10px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px;min-height:92px}
+.logitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12px}.logitem:last-child{border:0}.logemoji{font-size:19px}.logtime{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+footer{text-align:center;color:#9b9b8d;font-size:10px;padding:18px 0 4px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:11px 16px;border-radius:30px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modalback{position:fixed;inset:0;background:#17252388;display:none;align-items:center;justify-content:center;padding:22px;z-index:20}.modalback.show{display:flex}.modal{max-width:360px;width:100%;background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:20px;box-shadow:0 7px 0 var(--ink)}.modal h3{margin:0 0 8px}.modal p{font-size:13px;line-height:1.5;color:#596a63}.primary{background:var(--coral);color:#fff;padding:11px 15px;border-radius:12px;font-weight:800;width:100%;margin-top:8px}
+@media(min-width:520px){body{padding:18px 0}.app{border-radius:25px;min-height:calc(100svh - 36px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">GAARA <span>♥</span> LITTLE SHIBA LIFE</div><button class="iconbtn" id="installBtn" hidden>＋ Instalar</button></header>
+<main>
+<section class="hero">
+ <div class="skyline"><span>♡ DIA DE AVENTURA</span><span id="dayLabel">DIA 1</span></div>
+ <div class="scene">
+  <div class="sun"></div><div class="cloud">☁</div>
+  <div class="bubble" id="bubble">Oi! Você voltou! 🐾</div>
+  <svg id="pet" class="pet" viewBox="0 0 160 160" shape-rendering="crispEdges" aria-label="Gaara, um filhote de Shiba Inu pixel art">
+   <!-- tail -->
+   <rect x="116" y="75" width="16" height="16" fill="#b95e35"/><rect x="126" y="62" width="17" height="17" fill="#b95e35"/><rect x="119" y="50" width="16" height="16" fill="#b95e35"/><rect x="108" y="49" width="15" height="14" fill="#f4d8b2"/>
+   <!-- body -->
+   <rect x="39" y="78" width="82" height="48" fill="#c96b3b"/><rect x="48" y="91" width="66" height="36" fill="#f4d8b2"/><rect x="55" y="117" width="17" height="18" fill="#c96b3b"/><rect x="94" y="117" width="17" height="18" fill="#c96b3b"/>
+   <!-- head -->
+   <rect x="42" y="35" width="76" height="61" fill="#c96b3b"/><rect x="35" y="27" width="24" height="37" fill="#c96b3b"/><rect x="101" y="27" width="24" height="37" fill="#c96b3b"/>
+   <rect x="40" y="27" width="14" height="25" fill="#f4d8b2"/><rect x="106" y="27" width="14" height="25" fill="#f4d8b2"/>
+   <!-- cheeks and muzzle -->
+   <rect x="48" y="64" width="64" height="26" fill="#f4d8b2"/><rect x="62" y="76" width="36" height="18" fill="#fff0d9"/>
+   <!-- eyes -->
+   <rect x="57" y="57" width="8" height="8" fill="#263c3b"/><rect x="96" y="57" width="8" height="8" fill="#263c3b"/>
+   <rect x="69" y="76" width="22" height="9" fill="#263c3b"/><rect x="76" y="86" width="9" height="5" fill="#e98c68"/>
+   <!-- collar -->
+   <rect x="47" y="96" width="68" height="8" fill="#739a86"/><rect x="78" y="99" width="9" height="10" fill="#efc66d"/>
+  </svg>
+  <div class="ground"></div>
+ </div>
+ <div class="statusline" id="mood">Gaara está feliz!</div>
+ <div class="substatus" id="activity">Está esperando uma aventura com você.</div>
+</section>
+<section class="section">
+ <div class="sectionhead"><h2>Como está o pequeno?</h2><span class="hint">Tudo em equilíbrio ✨</span></div>
+ <div class="stats">
+  <div class="stat"><div class="statrow"><span>🍖 Fome</span><span id="foodNum">82%</span></div><div class="bar"><div class="fill" id="foodBar"></div></div></div>
+  <div class="stat"><div class="statrow"><span>⚡ Energia</span><span id="energyNum">76%</span></div><div class="bar"><div class="fill" id="energyBar"></div></div></div>
+  <div class="stat"><div class="statrow"><span>🫧 Higiene</span><span id="cleanNum">88%</span></div><div class="bar"><div class="fill" id="cleanBar"></div></div></div>
+  <div class="stat"><div class="statrow"><span>❤️ Felicidade</span><span id="happyNum">91%</span></div><div class="bar"><div class="fill" id="happyBar"></div></div></div>
+ </div>
+</section>
+<section class="section">
+ <div class="sectionhead"><h2>Passar um tempinho juntos</h2><span class="hint">Ele adora atenção</span></div>
+ <div class="actions">
+  <button class="action" data-action="feed"><span class="emoji">🍖</span>Alimentar</button>
+  <button class="action" data-action="play"><span class="emoji">🎾</span>Brincar</button>
+  <button class="action" data-action="pet"><span class="emoji">🤎</span>Carinho</button>
+  <button class="action" data-action="sleep"><span class="emoji">🌙</span>Soneca</button>
+ </div>
+</section>
+<div class="tabs"><button class="tab active" data-tab="diary">📓 Diário</button><button class="tab" data-tab="profile">🐾 Perfil</button></div>
+<section class="panel" id="panel"></section>
+</main>
+<footer>Feito com carinho para Ingrid & Gaara · Versão 0.1</footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modalback" id="welcome"><div class="modal"><h3>Bem-vindo para casa, Gaara! 🐕</h3><p>Este é seu cantinho. Cuide dele, brinque com ele e fique de olho: esse focinho tem talento para encontrar problemas.</p><button class="primary" id="start">Vamos nessa!</button></div></div>
+<script>
+const defaults={food:82,energy:76,clean:88,happy:91,day:1,logs:[],last:Date.now(),sleeping:false,started:false};
+let s={...defaults,...JSON.parse(localStorage.getItem('gaara-save')||'{}')};
+const $=id=>document.getElementById(id);
+function save(){s.last=Date.now();localStorage.setItem('gaara-save',JSON.stringify(s))}
+function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
+function log(emoji,title,detail){s.logs.unshift({emoji,title,detail,time:new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});s.logs=s.logs.slice(0,35)}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function say(t){$('bubble').textContent=t}
+function render(){
+ const keys=['food','energy','clean','happy'];const ids=['food','energy','clean','happy'];
+ keys.forEach(k=>{let v=clamp(s[k]);$(k+'Num').textContent=v+'%';let b=$(k+'Bar');b.style.width=v+'%';b.className='fill '+(v<30?'low':v<55?'mid':'')});
+ $('dayLabel').textContent='DIA '+s.day;
+ let mood=s.sleeping?'Gaara está tirando uma soneca 🌙':s.happy>75?'Gaara está feliz!':s.happy>40?'Gaara quer um pouco de atenção':'Gaara está meio tristinho';
+ $('mood').textContent=mood;$('activity').textContent=s.sleeping?'Shhh... deixe o pequeno descansar.':s.food<25?'Ele está olhando para o pote vazio.':s.energy<25?'Uma soneca cairia bem.':'Está esperando uma aventura com você.';
+ $('pet').classList.toggle('sleep',s.sleeping);$('pet').classList.toggle('sad',s.happy<35);
+ renderPanel();
+}
+function action(a){
+ if(a==='feed'){s.food=clamp(s.food+32);s.happy=clamp(s.happy+5);say('NHAM! Tem mais? 🍖');log('🍖','Lanchinho servido','Gaara comeu feliz e tentou lamber a tigela.');toast('Gaara adorou o lanchinho!')}
+ if(a==='play'){if(s.energy<15){say('Estou cansadinho... 🥱');toast('Gaara está cansado. Tente uma soneca!');return}s.energy=clamp(s.energy-19);s.food=clamp(s.food-8);s.happy=clamp(s.happy+17);$('pet').classList.add('happy');setTimeout(()=>$('pet').classList.remove('happy'),1200);say('PEGA A BOLINHA!! 🎾');log('🎾','Hora da brincadeira','Gaara correu atrás da bolinha como se fosse uma missão importantíssima.');toast('Hora da diversão!')}
+ if(a==='pet'){s.happy=clamp(s.happy+12);say('Mais carinho atrás da orelha, por favor. 🤎');log('🤎','Carinho recebido','Gaara encostou a cabeça na sua mão.');toast('Gaara ficou todo contente.')}
+ if(a==='sleep'){s.sleeping=!s.sleeping;if(s.sleeping){say('Boa noite... talvez eu sonhe com petiscos.');log('🌙','Soneca iniciada','Gaara se enrolou para dormir.');}else{say('Bom dia! O que vamos aprontar?');s.energy=clamp(s.energy+24);log('☀️','Acordou da soneca','Gaara acordou renovado e pronto para explorar.')}toast(s.sleeping?'Shhh...':'Gaara acordou!')}
+ save();render();
+}
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.action)));
+function renderPanel(){
+ let tab=document.querySelector('.tab.active').dataset.tab,p=$('panel');
+ if(tab==='profile'){p.innerHTML='<div style="display:flex;gap:12px;align-items:center"><div style="font-size:38px">🐕</div><div><b>Gaara</b><div style="font-size:11px;color:#71817a">Shiba Inu · Filhote · Dia '+s.day+'</div></div></div><p style="font-size:12px;line-height:1.5;color:#596a63">Curioso, brincalhão e um pouquinho teimoso. Ama petiscos, bolinhas e atenção. Está aprendendo a ser um bom menino... no ritmo dele.</p><button class="iconbtn" id="reset">Recomeçar a aventura</button>';let r=$('reset');r.onclick=()=>{if(confirm('Apagar o progresso e começar de novo?')){localStorage.removeItem('gaara-save');s={...defaults};render();toast('Uma nova aventura começou!')}}}
+ else if(!s.logs.length){p.innerHTML='<div class="empty">Ainda não há registros. A ficha criminal de Gaara está limpa... por enquanto. 👀</div>'}
+ else{p.innerHTML=s.logs.slice(0,8).map(x=>'<div class="logitem"><span class="logemoji">'+x.emoji+'</span><div><b>'+x.title+'</b><div>'+x.detail+'</div><span class="logtime">'+x.time+'</span></div></div>').join('')}
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPanel()});
+function mischief(){
+ if(s.sleeping)return;
+ const events=[
+ ['🧦','Roubo de meia','Gaara roubou uma meia e saiu trotando pela casa. Quando você olhou, ele estava sentado em cima da prova do crime.','Encontrei uma meia. Agora é MINHA.'],
+ ['🪴','Jardinagem não autorizada','Gaara investigou a planta e espalhou um pouquinho de terra pelo chão.','Eu estava ajudando a planta a respirar!'],
+ ['🩴','Chinelo suspeito','Um chinelo apareceu com marcas de dentinhos. Gaara não sabe de nada.','Esse chinelo já veio assim. Juro.'],
+ ['🧻','O mistério do papel','Gaara descobriu que rolos de papel são divertidíssimos.','Olha! Fiz uma decoração!'],
+ ['🧸','Brinquedo desaparecido','Gaara escondeu o brinquedo favorito debaixo da caminha.','Não perdi. Está guardado.']
+ ];
+ const e=events[Math.floor(Math.random()*events.length)];
+ s.happy=clamp(s.happy+2);s.clean=clamp(s.clean-3);log(e[0],e[1],e[2]);say(e[3]);save();render();toast('🚨 Nova ocorrência no diário!');
+}
+function tick(){
+ const now=Date.now(),elapsed=Math.max(0,now-(s.last||now)),mins=Math.min(720,elapsed/60000);
+ if(mins>0&&!s.sleeping){s.food=clamp(s.food-mins*.11);s.energy=clamp(s.energy-mins*.07);s.clean=clamp(s.clean-mins*.035);s.happy=clamp(s.happy-mins*.025)}
+ else if(mins>0&&s.sleeping){s.energy=clamp(s.energy+mins*.22);s.food=clamp(s.food-mins*.06)}
+ s.day=Math.max(1,Math.floor((Date.now()-(s.created||Date.now()))/86400000)+1);
+ s.last=now;save();render();
+}
+if(!s.created){s.created=Date.now();save()}
+if(!s.started){$('welcome').classList.add('show')}
+$('start').onclick=()=>{$('welcome').classList.remove('show');s.started=true;log('🏡','Gaara chegou em casa','Uma nova amizade começou!');save();render()}
+render();setInterval(tick,60000);
+setTimeout(()=>{if(Math.random()<.55)mischief()},45000);\nsetInterval(()=>{if(!s.sleeping && Math.random()<.62)mischief()},210000);
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true}else toast('Use o menu do navegador e escolha "Instalar app".')};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
